@@ -1,7 +1,7 @@
 using System.Windows;
 using System.Windows.Controls;
 
-namespace Lab11Wpf.Controls;
+namespace Lab11New.Controls;
 
 public partial class NotificationControl : UserControl
 {

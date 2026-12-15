@@ -2,9 +2,9 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Threading;
-using Lab11Wpf.ViewModels;
+using Lab11New.ViewModels;
 
-namespace Lab11Wpf;
+namespace Lab11New;
 
 public partial class MainWindow : Window
 {
