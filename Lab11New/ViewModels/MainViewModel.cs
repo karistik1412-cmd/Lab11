@@ -1,7 +1,7 @@
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 
-namespace Lab11Wpf.ViewModels;
+namespace Lab11New.ViewModels;
 
 public sealed class MainViewModel : INotifyPropertyChanged
 {

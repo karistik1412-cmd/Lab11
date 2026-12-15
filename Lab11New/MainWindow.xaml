@@ -1,7 +1,7 @@
-<Window x:Class="Lab11Wpf.MainWindow"
+<Window x:Class="Lab11New.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:controls="clr-namespace:Lab11Wpf.Controls"
+        xmlns:controls="clr-namespace:Lab11New.Controls"
         Title="Переключатель состояний" Width="560" Height="560"
         WindowStyle="None" AllowsTransparency="True" Background="Transparent"
         ResizeMode="NoResize" ShowInTaskbar="True">
