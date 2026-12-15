@@ -24,9 +24,10 @@
                                 <VisualStateGroup x:Name="CommonStates">
                                     <VisualState x:Name="Normal">
                                         <Storyboard>
-                                            <ColorAnimation Storyboard.TargetName="ButtonSurface"
-                                                Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
-                                                To="#FF293555" Duration="0:0:0.16" />
+                                            <ColorAnimation Storyboard.TargetName="ButtonGradientStart"
+                                                Storyboard.TargetProperty="Color" To="#FF293555" Duration="0:0:0.16" />
+                                            <ColorAnimation Storyboard.TargetName="ButtonGradientEnd"
+                                                Storyboard.TargetProperty="Color" To="#FF34466D" Duration="0:0:0.16" />
                                             <DoubleAnimation Storyboard.TargetName="ButtonScale"
                                                 Storyboard.TargetProperty="ScaleX" To="1" Duration="0:0:0.12" />
                                             <DoubleAnimation Storyboard.TargetName="ButtonScale"
@@ -35,9 +36,10 @@
                                     </VisualState>
                                     <VisualState x:Name="MouseOver">
                                         <Storyboard>
-                                            <ColorAnimation Storyboard.TargetName="ButtonSurface"
-                                                Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
-                                                To="#FF405477" Duration="0:0:0.16" />
+                                            <ColorAnimation Storyboard.TargetName="ButtonGradientStart"
+                                                Storyboard.TargetProperty="Color" To="#FF405477" Duration="0:0:0.16" />
+                                            <ColorAnimation Storyboard.TargetName="ButtonGradientEnd"
+                                                Storyboard.TargetProperty="Color" To="#FF5C78A6" Duration="0:0:0.16" />
                                             <DoubleAnimation Storyboard.TargetName="ButtonScale"
                                                 Storyboard.TargetProperty="ScaleX" To="1.04" Duration="0:0:0.12" />
                                             <DoubleAnimation Storyboard.TargetName="ButtonScale"
@@ -46,9 +48,10 @@
                                     </VisualState>
                                     <VisualState x:Name="Pressed">
                                         <Storyboard>
-                                            <ColorAnimation Storyboard.TargetName="ButtonSurface"
-                                                Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
-                                                To="#FF1B2942" Duration="0:0:0.08" />
+                                            <ColorAnimation Storyboard.TargetName="ButtonGradientStart"
+                                                Storyboard.TargetProperty="Color" To="#FF1B2942" Duration="0:0:0.08" />
+                                            <ColorAnimation Storyboard.TargetName="ButtonGradientEnd"
+                                                Storyboard.TargetProperty="Color" To="#FF293A5B" Duration="0:0:0.08" />
                                             <DoubleAnimation Storyboard.TargetName="ButtonScale"
                                                 Storyboard.TargetProperty="ScaleX" To="0.96" Duration="0:0:0.08" />
                                             <DoubleAnimation Storyboard.TargetName="ButtonScale"
@@ -57,7 +60,13 @@
                                     </VisualState>
                                 </VisualStateGroup>
                             </VisualStateManager.VisualStateGroups>
-                            <Border x:Name="ButtonSurface" Background="#FF293555" CornerRadius="14">
+                            <Border x:Name="ButtonSurface" CornerRadius="14">
+                                <Border.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                        <GradientStop x:Name="ButtonGradientStart" Color="#FF293555" Offset="0" />
+                                        <GradientStop x:Name="ButtonGradientEnd" Color="#FF34466D" Offset="1" />
+                                    </LinearGradientBrush>
+                                </Border.Background>
                                 <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
                                     Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" />
                             </Border>

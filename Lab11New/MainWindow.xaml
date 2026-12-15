@@ -78,6 +78,9 @@
                                Foreground="#FF86E3C2" FontSize="9" FontWeight="Bold" />
                     <TextBlock x:Name="TreeCountText" Text="Подсчёт после загрузки шаблонов…"
                                Foreground="#FFB9C4DD" FontSize="10" Margin="0,5,0,0" />
+                    <Button Style="{StaticResource RoundActionButton}" Content="Открыть дерево элементов"
+                            Click="OpenTreeInspector_Click" HorizontalAlignment="Stretch"
+                            Margin="0,8,0,0" Padding="10,6" />
                 </StackPanel>
             </Border>
         </StackPanel>
