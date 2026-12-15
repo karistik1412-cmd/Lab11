@@ -1,0 +1,85 @@
+<Window x:Class="Lab11Wpf.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:Lab11Wpf.Controls"
+        Title="Переключатель состояний" Width="560" Height="560"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        ResizeMode="NoResize" ShowInTaskbar="True">
+    <Grid x:Name="WindowRoot" Width="560" Height="560" Background="Transparent">
+        <Grid.Clip>
+            <EllipseGeometry Center="280,280" RadiusX="272" RadiusY="272" />
+        </Grid.Clip>
+        <Ellipse Margin="8" Stroke="#FF34415F" StrokeThickness="1">
+            <Ellipse.Fill>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#FF151D32" Offset="0" />
+                    <GradientStop Color="#FF202B46" Offset="1" />
+                </LinearGradientBrush>
+            </Ellipse.Fill>
+        </Ellipse>
+
+        <StackPanel Margin="83,57,83,43" VerticalAlignment="Center">
+            <Grid Margin="0,0,0,20" MouseLeftButtonDown="Header_MouseLeftButtonDown">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" Cursor="SizeAll">
+                    <TextBlock Text="LAB 11  /  VARIANT 02" Foreground="#FF86E3C2"
+                               FontSize="10" FontWeight="Bold" />
+                    <TextBlock Text="Toggle control" Foreground="#FFF2F5FF"
+                               FontSize="22" FontWeight="SemiBold" Margin="0,4,0,0" />
+                </StackPanel>
+                <Button Grid.Column="1" Style="{StaticResource RoundActionButton}"
+                        Content="—" Width="34" Height="34" Padding="0" Margin="0,0,6,0"
+                        Click="MinimizeButton_Click" ToolTip="Свернуть" />
+                <Button Grid.Column="2" Style="{StaticResource RoundActionButton}"
+                        Content="×" Width="34" Height="34" Padding="0"
+                        Click="CloseWindowButton_Click" ToolTip="Закрыть" />
+            </Grid>
+
+            <controls:NotificationControl x:Name="Notice"
+                Text="Переключите состояние. Фон и ползунок плавно меняются вместе."
+                CloseRequested="Notice_CloseRequested" />
+
+            <Border Background="#FF19233A" CornerRadius="20" Padding="17" Margin="0,18,0,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="Уведомления" Foreground="#FFEAF0FF"
+                                   FontSize="15" FontWeight="SemiBold" />
+                        <TextBlock Foreground="#FF9AA8C7" FontSize="12" Margin="0,5,0,0">
+                            <TextBlock.Text>
+                                <MultiBinding StringFormat="Состояние: {0}">
+                                    <Binding Path="StatusText" />
+                                </MultiBinding>
+                            </TextBlock.Text>
+                        </TextBlock>
+                    </StackPanel>
+                    <ToggleButton Grid.Column="1" Style="{StaticResource AnimatedToggleSwitch}"
+                                  IsChecked="{Binding IsEnabled, Mode=TwoWay}"
+                                  AutomationProperties.Name="Включить или выключить уведомления"
+                                  VerticalAlignment="Center" />
+                </Grid>
+            </Border>
+
+            <TextBlock Text="СОСТОЯНИЯ  ·  UNCHECKED / CHECKED" Foreground="#FF9AA8C7"
+                       FontSize="9" FontWeight="SemiBold" Margin="2,17,0,8" />
+            <Button Style="{StaticResource RoundActionButton}" Content="Проверить наведение и нажатие"
+                    HorizontalAlignment="Stretch" />
+
+            <Border Background="#FF111A2D" CornerRadius="12" Padding="11,9" Margin="0,16,0,0">
+                <StackPanel>
+                    <TextBlock Text="VISUAL / LOGICAL TREE  ·  LIVE COUNTS"
+                               Foreground="#FF86E3C2" FontSize="9" FontWeight="Bold" />
+                    <TextBlock x:Name="TreeCountText" Text="Подсчёт после загрузки шаблонов…"
+                               Foreground="#FFB9C4DD" FontSize="10" Margin="0,5,0,0" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </Grid>
+</Window>
