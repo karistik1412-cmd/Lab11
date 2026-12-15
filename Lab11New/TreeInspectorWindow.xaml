@@ -1,0 +1,43 @@
+<Window x:Class="Lab11New.TreeInspectorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Дерево элементов WPF" Width="760" Height="640"
+        MinWidth="560" MinHeight="420" WindowStartupLocation="CenterOwner"
+        Background="#FF151D32" Foreground="#FFF2F5FF">
+    <Window.Resources>
+        <Style TargetType="TreeView">
+            <Setter Property="Background" Value="#FF111A2D" />
+            <Setter Property="Foreground" Value="#FFE7ECFA" />
+            <Setter Property="BorderBrush" Value="#FF34415F" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="8" />
+        </Style>
+        <Style TargetType="TreeViewItem">
+            <Setter Property="Foreground" Value="#FFE7ECFA" />
+            <Setter Property="Padding" Value="3,2" />
+        </Style>
+    </Window.Resources>
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <StackPanel>
+            <TextBlock Text="ДЕРЕВО ЭЛЕМЕНТОВ" Foreground="#FF86E3C2"
+                       FontSize="11" FontWeight="Bold" />
+            <TextBlock Text="Раскройте узлы, чтобы увидеть структуру окна и детали шаблонов."
+                       Foreground="#FF9AA8C7" FontSize="12" Margin="0,5,0,12" />
+        </StackPanel>
+        <TextBlock x:Name="CountsText" Grid.Row="1" Foreground="#FFB9C4DD"
+                   FontSize="11" Margin="0,0,0,10" />
+        <TabControl Grid.Row="2" Background="#FF151D32" Foreground="#FFF2F5FF">
+            <TabItem Header="Визуальное дерево">
+                <TreeView x:Name="VisualTreeView" />
+            </TabItem>
+            <TabItem Header="Логическое дерево">
+                <TreeView x:Name="LogicalTreeView" />
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>

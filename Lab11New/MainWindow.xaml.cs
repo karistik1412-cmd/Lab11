@@ -64,4 +64,10 @@ public partial class MainWindow : Window
     private void CloseWindowButton_Click(object sender, RoutedEventArgs e) => Close();
 
     private void Notice_CloseRequested(object sender, RoutedEventArgs e) => Notice.Visibility = Visibility.Collapsed;
+
+    private void OpenTreeInspector_Click(object sender, RoutedEventArgs e)
+    {
+        var inspector = new TreeInspectorWindow(this, Notice) { Owner = this };
+        inspector.ShowDialog();
+    }
 }
