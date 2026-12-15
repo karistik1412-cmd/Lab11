@@ -1,5 +1,5 @@
+using System;
 using System.Windows;
-using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Threading;
 using Lab11New.ViewModels;
@@ -39,7 +39,6 @@ public partial class MainWindow : Window
 
     private static int CountLogicalDescendants(DependencyObject root)
     {
-        var visited = new HashSet<object>(ReferenceEqualityComparer.Instance) { root };
         var count = 0;
         Visit(root);
         return count;
@@ -48,7 +47,6 @@ public partial class MainWindow : Window
         {
             foreach (var child in LogicalTreeHelper.GetChildren(parent))
             {
-                if (!visited.Add(child)) continue;
                 count++;
                 if (child is DependencyObject dependencyObject)
                     Visit(dependencyObject);
